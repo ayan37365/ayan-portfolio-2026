@@ -16,7 +16,6 @@ export default function TextScramble({
   const frameRequest = useRef<number | null>(null);
 
   const scramble = () => {
-    let frame = 0;
     const length = text.length;
 
     const update = () => {
@@ -31,7 +30,6 @@ export default function TextScramble({
         }
       }
       setDisplayText(newText);
-      frame++;
       
       frameRequest.current = requestAnimationFrame(update);
     };

@@ -3,19 +3,22 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-cyber-cyan: #00f2fe;
-  --color-cyber-emerald: #05ffa1;
-  --color-cyber-violet: #7928ca;
-  --color-cyber-bg: #030305;
-  --color-cyber-card: rgba(255, 255, 255, 0.02);
-  --color-cyber-border: rgba(255, 255, 255, 0.08);
+  --color-royal-velvet: #130626;
+  --color-royal-plum: #1e093c;
+  --color-royal-purple: #6d28d9;
+  --color-electric-orchid: #9333ea;
+  --color-lavender-glow: #e9d5ff;
   --font-sans: var(--font-syne), sans-serif;
   --font-mono: var(--font-mono), monospace;
 }
 
 :root {
-  --background: var(--color-cyber-bg);
+  --background: #130626;
   --foreground: #ffffff;
+}
+
+html {
+  scroll-behavior: auto;
 }
 
 body {
@@ -25,48 +28,73 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.bg-scanlines {
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0),
-    rgba(255, 255, 255, 0) 50%,
-    rgba(0, 0, 0, 0.1) 50%,
-    rgba(0, 0, 0, 0.1)
-  );
-  background-size: 100% 4px;
+/* Deep Purple & Pearl Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
 }
 
-.mesh-gradient {
-  background-color: #0a0b10;
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(121, 40, 202, 0.15) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(0, 242, 254, 0.15) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(5, 255, 161, 0.15) 0px, transparent 50%),
-    radial-gradient(at 0% 100%, rgba(255, 94, 98, 0.15) 0px, transparent 50%);
+::-webkit-scrollbar-track {
+  background: #130626;
 }
 
-.glass-card {
-  background: var(--color-cyber-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--color-cyber-border);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ffffff, #a855f7);
+  border-radius: 9999px;
 }
 
-.bg-scanlines {
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0),
-    rgba(255, 255, 255, 0) 50%,
-    rgba(0, 0, 0, 0.2) 50%,
-    rgba(0, 0, 0, 0.2)
-  );
-  background-size: 100% 4px;
+/* Frosted Royal Purple Glass Card */
+.glass-purple {
+  background: rgba(36, 12, 74, 0.55);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(233, 213, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 24px 60px -15px rgba(8, 2, 20, 0.65);
 }
 
-.glass-card {
-  background: var(--color-cyber-card);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--color-cyber-border);
+/* Rich Velvet Purple Radial Aura Mesh */
+.mesh-purple-royal {
+  background-color: #130626;
+  background-image:
+    radial-gradient(at 15% 15%, rgba(147, 51, 234, 0.34) 0px, transparent 52%),
+    radial-gradient(at 85% 12%, rgba(168, 85, 247, 0.24) 0px, transparent 48%),
+    radial-gradient(at 80% 85%, rgba(109, 40, 217, 0.3) 0px, transparent 52%),
+    radial-gradient(at 10% 85%, rgba(233, 213, 255, 0.1) 0px, transparent 50%);
+}
+
+/* Luminous White-to-Lavender Shimmer */
+@keyframes whiteLavenderShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-white-shimmer {
+  background-size: 200% 200%;
+  animation: whiteLavenderShimmer 6.5s ease-in-out infinite;
+}
+
+@keyframes floatOrb {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(20px, -24px, 0) scale(1.07);
+  }
+}
+
+.animate-float-orb {
+  animation: floatOrb 11s ease-in-out infinite;
+}
+
+.animate-float-orb-delayed {
+  animation: floatOrb 14s ease-in-out infinite reverse;
 }

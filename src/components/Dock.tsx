@@ -2,111 +2,194 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { Monitor, Volume2, VolumeX, Mail, Code, Globe, Box, Network } from "lucide-react";
+import { Volume2, VolumeX, ArrowUpRight, FolderOpen } from "lucide-react";
 
-function DockItem({ href, icon: Icon, tooltip, onClick }: any) {
-  return (
-    <div className="relative group">
-      {href ? (
-        <a href={href} className="dock-item p-3 rounded-full hover:bg-white/10 transition-colors text-white/70 hover:text-white flex items-center justify-center relative">
-          <Icon size={20} />
-          {/* Active glow indicator could be driven by intersection observer, omitting for brevity */}
-          <div className="absolute -bottom-2 w-1 h-1 rounded-full bg-cyber-cyan opacity-0 group-hover:opacity-100 transition-opacity"></div>
-        </a>
-      ) : (
-        <button onClick={onClick} className="dock-item p-3 rounded-full hover:bg-white/10 transition-colors text-white/70 hover:text-white flex items-center justify-center relative">
-          <Icon size={20} />
-          <div className="absolute -bottom-2 w-1 h-1 rounded-full bg-cyber-cyan opacity-0 group-hover:opacity-100 transition-opacity"></div>
-        </button>
-      )}
-      <div className="absolute -top-10 left-1/2 -translate-x-1/2 px-2 py-1 bg-white/10 backdrop-blur-md border border-white/20 rounded text-[10px] font-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-        {tooltip}
-      </div>
-    </div>
-  );
-}
+const navLinks = [
+  { id: "home", label: "Home" },
+  { id: "radar", label: "Stack" },
+  { id: "projects", label: "Work" },
+  { id: "contact", label: "Contact" },
+];
 
 export default function Dock() {
   const dockRef = useRef<HTMLDivElement>(null);
+  const audioCtxRef = useRef<AudioContext | null>(null);
   const [muted, setMuted] = useState(true);
+  const [activeSection, setActiveSection] = useState("home");
+
+  const playSoftChime = () => {
+    try {
+      const AudioCtx = window.AudioContext;
+      if (!AudioCtx) return;
+
+      if (!audioCtxRef.current || audioCtxRef.current.state === "closed") {
+        audioCtxRef.current = new AudioCtx();
+      }
+      const ctx = audioCtxRef.current;
+      if (ctx.state === "suspended") {
+        void ctx.resume();
+      }
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(528, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(792, ctx.currentTime + 0.14);
+      gain.gain.setValueAtTime(0.03, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.18);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.2);
+    } catch {
+      // Ignore audio context restrictions
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      if (audioCtxRef.current && audioCtxRef.current.state !== "closed") {
+        void audioCtxRef.current.close();
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    navLinks.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!dockRef.current) return;
-    
     const items = dockRef.current.querySelectorAll(".dock-item");
-    
+    const cleanups: Array<() => void> = [];
+
     items.forEach((item) => {
       const htmlItem = item as HTMLElement;
-      
+
       const handleMouseMove = (e: MouseEvent) => {
         const rect = htmlItem.getBoundingClientRect();
         const x = e.clientX - rect.left - rect.width / 2;
         const y = e.clientY - rect.top - rect.height / 2;
-        
+
         gsap.to(htmlItem, {
-          x: x * 0.3,
-          y: y * 0.3,
-          scale: 1.15,
-          duration: 0.4,
-          ease: "power2.out"
+          x: x * 0.18,
+          y: y * 0.18,
+          duration: 0.3,
+          ease: "power2.out",
         });
       };
-      
+
       const handleMouseLeave = () => {
         gsap.to(htmlItem, {
           x: 0,
           y: 0,
-          scale: 1,
-          duration: 0.7,
-          ease: "elastic.out(1, 0.3)"
+          duration: 0.55,
+          ease: "elastic.out(1, 0.4)",
         });
       };
-      
+
       htmlItem.addEventListener("mousemove", handleMouseMove);
       htmlItem.addEventListener("mouseleave", handleMouseLeave);
-      
-      return () => {
+
+      cleanups.push(() => {
         htmlItem.removeEventListener("mousemove", handleMouseMove);
         htmlItem.removeEventListener("mouseleave", handleMouseLeave);
-      };
+      });
     });
+
+    return () => {
+      cleanups.forEach((fn) => fn());
+    };
   }, []);
 
+  const chime = () => {
+    if (!muted) playSoftChime();
+  };
+
   return (
-    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[90]">
-      <div 
+    <nav
+      aria-label="Primary navigation"
+      className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] max-w-[94vw]"
+    >
+      <div
         ref={dockRef}
-        className="glass-card rounded-full px-4 py-3 flex items-center gap-2 md:gap-4 border border-white/10 shadow-2xl backdrop-blur-xl bg-[#030305]/80"
+        className="rounded-full px-2.5 py-2 flex items-center gap-1 sm:gap-1.5 border border-white/20 shadow-[0_14px_45px_rgba(8,2,20,0.6)] backdrop-blur-2xl bg-[#1b0738]/85"
       >
-        <DockItem href="#home" icon={Box} tooltip="Overview" />
-        <DockItem href="#radar" icon={Network} tooltip="Tech Stack" />
-        
-        <div className="w-[1px] h-8 bg-white/10 mx-2"></div>
-        
-        <DockItem href="#projects" icon={Monitor} tooltip="Featured Flagships" />
-        <DockItem 
-          onClick={() => window.dispatchEvent(new CustomEvent('open-archive'))} 
-          icon={Code} 
-          tooltip="Project Archive" 
-        />
-        
-        <div className="w-[1px] h-8 bg-white/10 mx-2"></div>
-        
-        <DockItem href="https://the-corner-house.vercel.app/" icon={Globe} tooltip="Live Demo" />
-        <DockItem href="#contact" icon={Mail} tooltip="Direct Booking" />
-        
-        <div className="w-[1px] h-8 bg-white/10 mx-2"></div>
-        
-        <DockItem 
+        {navLinks.map((item) => {
+          const isActive = activeSection === item.id;
+          return (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={chime}
+              className={`dock-item px-3.5 sm:px-4 py-2 rounded-full font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer ${
+                isActive
+                  ? "bg-white text-[#190933] font-bold shadow-[0_4px_16px_rgba(255,255,255,0.28)]"
+                  : "text-white/75 hover:text-white hover:bg-white/10"
+              }`}
+            >
+              {item.label}
+            </a>
+          );
+        })}
+
+        <div className="w-[1px] h-5 bg-white/15 mx-1" />
+
+        <button
+          type="button"
           onClick={() => {
-            setMuted(!muted);
-            const video = document.querySelector('video, audio');
-            if(video) (video as any).muted = !muted;
-          }} 
-          icon={muted ? VolumeX : Volume2} 
-          tooltip="Toggle Audio" 
-        />
+            chime();
+            window.dispatchEvent(new CustomEvent("open-archive"));
+          }}
+          aria-label="Open Project Index"
+          title="Project Index"
+          className="dock-item p-2.5 rounded-full text-white/75 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+        >
+          <FolderOpen size={16} />
+        </button>
+
+        <a
+          href="https://the-corner-house.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={chime}
+          aria-label="Live Client Demo"
+          title="Live Client Demo"
+          className="dock-item hidden sm:flex p-2.5 rounded-full text-white/75 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+        >
+          <ArrowUpRight size={16} />
+        </a>
+
+        <button
+          type="button"
+          onClick={() => {
+            const nextMuted = !muted;
+            setMuted(nextMuted);
+            if (!nextMuted) playSoftChime();
+          }}
+          aria-label={muted ? "Enable UI Chimes" : "Mute UI Chimes"}
+          title={muted ? "Enable UI Chimes" : "Mute UI Chimes"}
+          className="dock-item p-2.5 rounded-full text-white/75 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+        >
+          {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+        </button>
       </div>
-    </div>
+    </nav>
   );
 }
