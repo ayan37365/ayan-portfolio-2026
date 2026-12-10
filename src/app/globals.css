@@ -3,18 +3,20 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-royal-velvet: #130626;
-  --color-royal-plum: #1e093c;
-  --color-royal-purple: #6d28d9;
-  --color-electric-orchid: #9333ea;
-  --color-lavender-glow: #e9d5ff;
-  --font-sans: var(--font-syne), sans-serif;
+  --color-paper: #f8f7f2;
+  --color-paper-muted: #efece3;
+  --color-ink: #111110;
+  --color-ink-muted: #5c5a52;
+  --color-hairline: #ddd9cc;
+  --color-highlight: #f4eb82;
+  --color-vermilion: #d94b2b;
+  --font-sans: var(--font-space), sans-serif;
   --font-mono: var(--font-mono), monospace;
 }
 
 :root {
-  --background: #130626;
-  --foreground: #ffffff;
+  --background: #f8f7f2;
+  --foreground: #111110;
 }
 
 html {
@@ -28,73 +30,68 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Deep Purple & Pearl Scrollbar */
+/* Tactile Editorial Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 ::-webkit-scrollbar-track {
-  background: #130626;
+  background: #f8f7f2;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #ffffff, #a855f7);
+  background: #111110;
   border-radius: 9999px;
 }
 
-/* Frosted Royal Purple Glass Card */
-.glass-purple {
-  background: rgba(36, 12, 74, 0.55);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(233, 213, 255, 0.16);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 24px 60px -15px rgba(8, 2, 20, 0.65);
+/* Editorial Paper Card */
+.card-paper {
+  background: #ffffff;
+  border: 1px solid #ddd9cc;
+  box-shadow: 0 18px 40px -24px rgba(17, 17, 16, 0.14);
 }
 
-/* Rich Velvet Purple Radial Aura Mesh */
-.mesh-purple-royal {
-  background-color: #130626;
+/* Crafted non-bouncy UI ease (Emil Kowalski style) */
+.ease-crafted {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Marker Highlighter Swipe */
+.marker-highlight {
+  background-image: linear-gradient(120deg, #f4eb82 0%, #f4eb82 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 0.88em;
+  background-position: 0 82%;
+  padding-inline: 0.14em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Subtle architectural grid for paper canvas */
+.paper-grid {
+  background-color: #f8f7f2;
   background-image:
-    radial-gradient(at 15% 15%, rgba(147, 51, 234, 0.34) 0px, transparent 52%),
-    radial-gradient(at 85% 12%, rgba(168, 85, 247, 0.24) 0px, transparent 48%),
-    radial-gradient(at 80% 85%, rgba(109, 40, 217, 0.3) 0px, transparent 52%),
-    radial-gradient(at 10% 85%, rgba(233, 213, 255, 0.1) 0px, transparent 50%);
+    linear-gradient(to right, rgba(17, 17, 16, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 16, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-/* Luminous White-to-Lavender Shimmer */
-@keyframes whiteLavenderShimmer {
-  0% {
-    background-position: 0% 50%;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.animate-white-shimmer {
-  background-size: 200% 200%;
-  animation: whiteLavenderShimmer 6.5s ease-in-out infinite;
-}
-
-@keyframes floatOrb {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(20px, -24px, 0) scale(1.07);
-  }
-}
-
-.animate-float-orb {
-  animation: floatOrb 11s ease-in-out infinite;
-}
-
-.animate-float-orb-delayed {
-  animation: floatOrb 14s ease-in-out infinite reverse;
 }

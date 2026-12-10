@@ -97,89 +97,84 @@ export default function ContactTerminal() {
   )}`;
 
   return (
-    <section className="relative w-full py-28 md:py-36 px-6 md:px-12 flex flex-col items-center justify-center bg-gradient-to-b from-[#15062b] via-[#1f0940] to-[#110424] border-t border-white/10 z-20 overflow-hidden text-white">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[680px] h-[320px] rounded-full bg-purple-500/18 blur-[140px] pointer-events-none" />
-
-      <div className="max-w-6xl w-full relative z-10 pb-20">
+    <section className="relative w-full py-24 md:py-32 px-5 sm:px-8 md:px-12 bg-[#efece3] z-20 text-[#111110]">
+      <div className="max-w-7xl mx-auto pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Editorial Column */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             <div>
-              <p className="font-mono text-xs text-purple-200/80 tracking-[0.22em] uppercase mb-3">
-                Availability · Select Contracts
+              <p className="font-mono text-[11px] text-[#5c5a52] tracking-[0.22em] uppercase mb-3">
+                Availability · Open for Freelance Builds
               </p>
-              <h2 className="text-4xl md:text-5xl font-bold uppercase tracking-tighter text-white leading-[1.05]">
-                Let&apos;s build something{" "}
-                <span className="bg-gradient-to-r from-white via-purple-200 to-purple-400 bg-clip-text text-transparent">
-                  singular.
-                </span>
+              <h2 className="text-4xl md:text-5xl font-bold tracking-[-0.04em] text-[#111110] leading-[1.04]">
+                Let&apos;s build something people{" "}
+                <span className="marker-highlight">remember.</span>
               </h2>
-              <p className="text-sm text-white/70 leading-relaxed mt-4 max-w-md">
-                Taking on select freelance builds across bespoke web experiences, ML integrations,
-                and audited Web3 products.
+              <p className="text-sm text-[#5c5a52] leading-relaxed mt-4 max-w-md">
+                Taking on select builds across responsive web products, applied ML systems, and
+                audited Web3 contracts.
               </p>
             </div>
 
-            <div className="glass-purple p-6 rounded-3xl flex flex-col gap-3">
-              <span className="font-mono text-[11px] text-purple-200/75 uppercase tracking-widest">
+            <div className="card-paper p-6 rounded-2xl flex flex-col gap-3">
+              <span className="font-mono text-[10px] text-[#5c5a52] uppercase tracking-widest">
                 Direct Email
               </span>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="group w-full flex items-center justify-between p-4 bg-white/10 hover:bg-white/15 border border-white/15 hover:border-white/50 rounded-2xl transition-all cursor-pointer"
+                className="group w-full flex items-center justify-between p-4 bg-[#f8f7f2] hover:bg-[#111110] hover:text-[#f8f7f2] border border-[#ddd9cc] hover:border-[#111110] rounded-xl transition-colors duration-200 ease-crafted cursor-pointer"
               >
-                <span className="font-mono text-xs sm:text-sm text-white truncate">
+                <span className="font-mono text-xs sm:text-sm truncate">
                   {copied ? "Copied to clipboard" : CONTACT_EMAIL}
                 </span>
                 {copied ? (
-                  <CheckCircle2 size={16} className="text-white shrink-0" />
+                  <CheckCircle2 size={16} className="text-[#d94b2b] shrink-0" />
                 ) : (
-                  <Copy size={16} className="text-purple-200 group-hover:text-white shrink-0" />
+                  <Copy size={16} className="opacity-60 group-hover:opacity-100 shrink-0" />
                 )}
               </button>
             </div>
 
-            <div className="glass-purple p-6 rounded-3xl flex flex-col gap-4">
+            <div className="card-paper p-6 rounded-2xl flex flex-col gap-4">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] text-purple-200/75 uppercase tracking-widest">
+                <span className="font-mono text-[10px] text-[#5c5a52] uppercase tracking-widest">
                   Discovery Call
                 </span>
-                <span className="font-mono text-[10px] text-white/60">15 Min · IST</span>
+                <span className="font-mono text-[10px] text-[#5c5a52]">15 Min · IST</span>
               </div>
-              <p className="text-sm text-white/75 leading-relaxed">
+              <p className="text-sm text-[#5c5a52] leading-relaxed">
                 Prefer a quick live walkthrough of scope, architecture, and timeline?
               </p>
               <a
                 href={calUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 p-4 bg-white text-[#190933] hover:bg-purple-100 hover:shadow-[0_12px_36px_rgba(255,255,255,0.28)] hover:-translate-y-0.5 rounded-2xl font-bold font-mono text-xs uppercase tracking-widest transition-all"
+                className="w-full flex items-center justify-center gap-2 p-4 bg-[#111110] text-[#f8f7f2] hover:bg-[#d94b2b] rounded-xl font-bold font-mono text-xs uppercase tracking-widest transition-colors duration-200 ease-crafted active:scale-[0.98]"
               >
                 <Calendar size={15} /> Schedule Call
               </a>
             </div>
           </div>
 
-          {/* Right Interactive Inquiry Studio */}
-          <div className="lg:col-span-7 rounded-3xl border border-white/20 glass-purple p-7 sm:p-10">
+          {/* Right Interactive Inquiry Form */}
+          <div className="lg:col-span-7 rounded-3xl card-paper p-7 sm:p-10">
             {submitted ? (
-              <div className="flex flex-col items-center justify-center text-center gap-5 min-h-[420px]">
-                <div className="w-14 h-14 rounded-full bg-white/15 border border-white/25 text-white flex items-center justify-center">
+              <div className="flex flex-col items-center justify-center text-center gap-5 min-h-[400px]">
+                <div className="w-14 h-14 rounded-full bg-[#f4eb82] border border-[#d9cf5a] text-[#111110] flex items-center justify-center">
                   <CheckCircle2 size={28} />
                 </div>
-                <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-white">
+                <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-[#111110]">
                   Inquiry Prepared, {cleanName}
                 </h3>
-                <p className="text-sm text-white/75 max-w-md leading-relaxed">
-                  Your <span className="text-white font-semibold">{safeCategory}</span> brief (
-                  {safeBudget}) is ready. Click below to open your mail client pre-filled and send
-                  it directly.
+                <p className="text-sm text-[#5c5a52] max-w-md leading-relaxed">
+                  Your <span className="text-[#111110] font-semibold">{safeCategory}</span> brief (
+                  {safeBudget}) is ready. Click below to open your email client pre-filled.
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-4 mt-2">
                   <a
                     href={mailtoHref}
-                    className="px-7 py-3.5 rounded-full bg-white text-[#190933] font-mono text-xs uppercase tracking-widest font-bold inline-flex items-center gap-2 hover:bg-purple-200 transition-colors"
+                    className="px-7 py-3.5 rounded-full bg-[#111110] text-[#f8f7f2] font-mono text-xs uppercase tracking-widest font-bold inline-flex items-center gap-2 hover:bg-[#d94b2b] transition-colors"
                   >
                     Open Email Dispatch <ArrowUpRight size={15} />
                   </a>
@@ -191,23 +186,26 @@ export default function ContactTerminal() {
                       setEmail("");
                       setBrief("");
                     }}
-                    className="px-6 py-3.5 rounded-full border border-white/25 text-xs font-mono uppercase tracking-widest text-white hover:bg-white/10 transition-colors cursor-pointer"
+                    className="px-6 py-3.5 rounded-full border border-[#ddd9cc] text-xs font-mono uppercase tracking-widest text-[#111110] hover:border-[#111110] transition-colors cursor-pointer"
                   >
                     Edit Brief
                   </button>
                 </div>
               </div>
             ) : (
-              <form className="flex flex-col gap-8" onSubmit={handleSubmit} noValidate>
-                <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-purple-200">
+              <form className="flex flex-col gap-7" onSubmit={handleSubmit} noValidate>
+                <div className="flex items-center justify-between border-b border-[#ddd9cc] pb-4">
+                  <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-[#111110] font-semibold">
                     Project Inquiry
                   </h3>
-                  <span className="font-mono text-[11px] text-white/50">Response &lt; 24h</span>
+                  <span className="font-mono text-[11px] text-[#5c5a52]">Response &lt; 24h</span>
                 </div>
 
                 {errorMsg && (
-                  <p role="alert" className="font-mono text-xs text-purple-200 bg-white/10 px-4 py-2.5 rounded-xl border border-white/20">
+                  <p
+                    role="alert"
+                    className="font-mono text-xs text-[#d94b2b] bg-[#d94b2b]/10 px-4 py-2.5 rounded-xl border border-[#d94b2b]/30"
+                  >
                     {errorMsg}
                   </p>
                 )}
@@ -216,7 +214,7 @@ export default function ContactTerminal() {
                   <div className="flex flex-col gap-2">
                     <label
                       htmlFor="contact-name"
-                      className="font-mono text-[11px] text-purple-200/85 uppercase tracking-widest"
+                      className="font-mono text-[11px] text-[#5c5a52] uppercase tracking-widest"
                     >
                       Your Name
                     </label>
@@ -228,13 +226,13 @@ export default function ContactTerminal() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Alex Rivera"
-                      className="bg-transparent border-b border-white/25 px-0 py-2.5 text-white placeholder:text-white/30 font-sans focus:outline-none focus:border-white transition-colors"
+                      className="bg-transparent border-b border-[#ddd9cc] px-0 py-2.5 text-[#111110] placeholder:text-[#a19e94] font-sans focus:outline-none focus:border-[#111110] transition-colors"
                     />
                   </div>
                   <div className="flex flex-col gap-2">
                     <label
                       htmlFor="contact-email"
-                      className="font-mono text-[11px] text-purple-200/85 uppercase tracking-widest"
+                      className="font-mono text-[11px] text-[#5c5a52] uppercase tracking-widest"
                     >
                       Email Address
                     </label>
@@ -246,25 +244,25 @@ export default function ContactTerminal() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="alex@studio.co"
-                      className="bg-transparent border-b border-white/25 px-0 py-2.5 text-white placeholder:text-white/30 font-sans focus:outline-none focus:border-white transition-colors"
+                      className="bg-transparent border-b border-[#ddd9cc] px-0 py-2.5 text-[#111110] placeholder:text-[#a19e94] font-sans focus:outline-none focus:border-[#111110] transition-colors"
                     />
                   </div>
                 </div>
 
                 <div className="flex flex-col gap-3">
-                  <span className="font-mono text-[11px] text-purple-200/85 uppercase tracking-widest">
+                  <span className="font-mono text-[11px] text-[#5c5a52] uppercase tracking-widest">
                     Project Scope
                   </span>
-                  <div className="flex flex-wrap gap-2.5">
+                  <div className="flex flex-wrap gap-2">
                     {categories.map((item) => (
                       <button
                         key={item}
                         type="button"
                         onClick={() => setCategory(item)}
-                        className={`px-4 py-2 rounded-full font-mono text-xs transition-all cursor-pointer border ${
+                        className={`px-4 py-2 rounded-full font-mono text-xs transition-colors duration-200 ease-crafted cursor-pointer border ${
                           category === item
-                            ? "bg-white text-[#190933] border-white font-semibold shadow-md"
-                            : "bg-white/5 text-white/80 border-white/15 hover:border-white/40"
+                            ? "bg-[#111110] text-[#f8f7f2] border-[#111110] font-semibold"
+                            : "bg-[#f8f7f2] text-[#111110] border-[#ddd9cc] hover:border-[#111110]"
                         }`}
                       >
                         {item}
@@ -274,19 +272,19 @@ export default function ContactTerminal() {
                 </div>
 
                 <div className="flex flex-col gap-3">
-                  <span className="font-mono text-[11px] text-purple-200/85 uppercase tracking-widest">
+                  <span className="font-mono text-[11px] text-[#5c5a52] uppercase tracking-widest">
                     Estimated Investment
                   </span>
-                  <div className="flex flex-wrap gap-2.5">
+                  <div className="flex flex-wrap gap-2">
                     {budgets.map((item) => (
                       <button
                         key={item}
                         type="button"
                         onClick={() => setBudget(item)}
-                        className={`px-4 py-2 rounded-full font-mono text-xs transition-all cursor-pointer border ${
+                        className={`px-4 py-2 rounded-full font-mono text-xs transition-colors duration-200 ease-crafted cursor-pointer border ${
                           budget === item
-                            ? "bg-white text-[#190933] border-white font-semibold shadow-md"
-                            : "bg-white/5 text-white/80 border-white/15 hover:border-white/40"
+                            ? "bg-[#f4eb82] text-[#111110] border-[#d9cf5a] font-semibold"
+                            : "bg-[#f8f7f2] text-[#111110] border-[#ddd9cc] hover:border-[#111110]"
                         }`}
                       >
                         {item}
@@ -298,7 +296,7 @@ export default function ContactTerminal() {
                 <div className="flex flex-col gap-2">
                   <label
                     htmlFor="contact-brief"
-                    className="font-mono text-[11px] text-purple-200/85 uppercase tracking-widest"
+                    className="font-mono text-[11px] text-[#5c5a52] uppercase tracking-widest"
                   >
                     Project Brief
                   </label>
@@ -309,18 +307,15 @@ export default function ContactTerminal() {
                     value={brief}
                     onChange={(e) => setBrief(e.target.value)}
                     placeholder="Share your goals, timeline, and key deliverables..."
-                    className="bg-transparent border-b border-white/25 px-0 py-2 text-white placeholder:text-white/30 font-sans focus:outline-none focus:border-white transition-colors resize-none"
+                    className="bg-transparent border-b border-[#ddd9cc] px-0 py-2 text-[#111110] placeholder:text-[#a19e94] font-sans focus:outline-none focus:border-[#111110] transition-colors resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="mt-1 group relative px-8 py-4 bg-white text-[#190933] overflow-hidden rounded-2xl transition-all hover:shadow-[0_14px_40px_rgba(255,255,255,0.28)] flex justify-center items-center cursor-pointer"
+                  className="mt-1 px-8 py-4 bg-[#111110] text-[#f8f7f2] hover:bg-[#d94b2b] rounded-xl transition-colors duration-200 ease-crafted active:scale-[0.98] flex justify-center items-center gap-2 font-mono text-xs tracking-widest uppercase font-bold cursor-pointer"
                 >
-                  <div className="absolute inset-0 bg-[linear-gradient(110deg,transparent,rgba(147,51,234,0.2),transparent)] -translate-x-[100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
-                  <span className="relative z-10 flex items-center gap-2 font-mono text-sm tracking-widest uppercase font-bold">
-                    Prepare Inquiry <Send size={15} />
-                  </span>
+                  Prepare Inquiry <Send size={14} />
                 </button>
               </form>
             )}

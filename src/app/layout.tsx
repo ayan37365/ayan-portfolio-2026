@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Syne, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import Preloader from "@/components/Preloader";
 import AtmosphericFX from "@/components/AtmosphericFX";
 import "./globals.css";
 
-const syne = Syne({
-  variable: "--font-syne",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space",
   subsets: ["latin"],
 });
 
@@ -16,9 +16,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ayan Saha | Creative Developer & Systems Architect",
+  title: "Ayan Saha — Creative Engineer & Full-Stack Architect",
   description:
-    "Editorial WebGL portfolio showcasing high-conversion platforms, AI/ML engines, and decentralized protocols.",
+    "Full-stack products, PyTorch ML pipelines, and audited Web3 systems built with editorial typography and kinetic craft.",
 };
 
 export default function RootLayout({
@@ -27,8 +27,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${syne.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-full font-sans relative antialiased bg-[#130626] text-white selection:bg-white selection:text-[#190933]">
+    <html lang="en" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
+      <body className="min-h-full font-sans relative antialiased bg-[#f8f7f2] text-[#111110] selection:bg-[#f4eb82] selection:text-[#111110]">
         <Preloader />
         <AtmosphericFX />
         <SmoothScroll>{children}</SmoothScroll>

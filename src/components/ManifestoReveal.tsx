@@ -7,18 +7,22 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const statement =
-  "Engineering precision meets kinetic craft — built for speed, conversion, and lasting visual authority.";
+  "Precision engineering meets kinetic craft built for speed conversion and lasting authority";
 
 export default function ManifestoReveal() {
   const sectionRef = useRef<HTMLElement>(null);
+  const topRailRef = useRef<HTMLDivElement>(null);
+  const bottomRailRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!sectionRef.current) return;
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!sectionRef.current || prefersReduced) return;
+
     const words = sectionRef.current.querySelectorAll(".manifesto-word");
 
-    const tween = gsap.fromTo(
+    const wordTween = gsap.fromTo(
       words,
-      { opacity: 0.18 },
+      { opacity: 0.16 },
       {
         opacity: 1,
         stagger: 0.08,
@@ -26,33 +30,94 @@ export default function ManifestoReveal() {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top 75%",
-          end: "bottom 45%",
-          scrub: 0.6,
+          end: "bottom 50%",
+          scrub: 0.5,
+        },
+      }
+    );
+
+    const topTween = gsap.fromTo(
+      topRailRef.current,
+      { xPercent: -6 },
+      {
+        xPercent: 6,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+        },
+      }
+    );
+
+    const bottomTween = gsap.fromTo(
+      bottomRailRef.current,
+      { xPercent: 6 },
+      {
+        xPercent: -6,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
         },
       }
     );
 
     return () => {
-      tween.kill();
+      wordTween.kill();
+      topTween.kill();
+      bottomTween.kill();
     };
   }, []);
+
+  const wordList = statement.split(" ");
 
   return (
     <section
       ref={sectionRef}
-      className="relative w-full py-28 md:py-36 px-6 md:px-12 flex items-center justify-center z-20 bg-transparent"
+      className="relative w-full py-24 md:py-36 px-5 sm:px-8 md:px-12 bg-[#111110] text-[#f8f7f2] overflow-hidden border-b border-[#2a2925]"
     >
-      <div className="max-w-5xl mx-auto text-center glass-purple rounded-3xl px-8 py-14 md:px-14 md:py-20">
-        <span className="font-mono text-[11px] text-purple-200/80 tracking-[0.25em] uppercase block mb-6">
-          Design Philosophy
-        </span>
-        <p className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-[1.2] text-white">
-          {statement.split(" ").map((word, idx) => (
-            <span key={idx} className="manifesto-word inline-block mr-[0.28em]">
-              {word}
-            </span>
-          ))}
+      {/* Parallax Top Mono Strip */}
+      <div
+        ref={topRailRef}
+        aria-hidden="true"
+        className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.28em] text-[#9e9b90] whitespace-nowrap mb-12 select-none"
+      >
+        Systems Architecture · Creative Direction · Neural Inference · Smart Contracts · Motion Craft · Systems Architecture
+      </div>
+
+      <div className="max-w-5xl mx-auto">
+        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#f4eb82] mb-6">
+          Point of View
         </p>
+
+        <p className="font-sans text-3xl sm:text-5xl md:text-6xl font-bold tracking-[-0.03em] leading-[1.1] text-[#f8f7f2]">
+          {wordList.map((word, idx) => {
+            const isHighlighted = idx >= wordList.length - 2;
+            return (
+              <span
+                key={idx}
+                className={`manifesto-word inline-block mr-[0.26em] ${
+                  isHighlighted ? "text-[#f4eb82]" : ""
+                }`}
+              >
+                {word}
+              </span>
+            );
+          })}
+        </p>
+      </div>
+
+      {/* Opposing Parallax Bottom Strip */}
+      <div
+        ref={bottomRailRef}
+        aria-hidden="true"
+        className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.28em] text-[#6e6c64] whitespace-nowrap mt-14 select-none text-right"
+      >
+        Phone First · Reduced Motion Ready · Production Audited · Zero Filler · Phone First · Reduced Motion Ready
       </div>
     </section>
   );

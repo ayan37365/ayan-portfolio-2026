@@ -10,34 +10,40 @@ export default function Preloader() {
   const labelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      const raf = requestAnimationFrame(() => setDismissed(true));
+      return () => cancelAnimationFrame(raf);
+    }
+
     const tl = gsap.timeline({
       onComplete: () => setDismissed(true),
     });
 
     tl.fromTo(
       labelRef.current,
-      { y: 18, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }
+      { y: 12, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" }
     )
       .fromTo(
         lineRef.current,
         { scaleX: 0 },
-        { scaleX: 1, duration: 0.45, ease: "power3.inOut" },
-        "-=0.2"
+        { scaleX: 1, duration: 0.38, ease: "power3.inOut" },
+        "-=0.16"
       )
       .to(
         [labelRef.current, lineRef.current],
-        { y: -16, opacity: 0, duration: 0.25, ease: "power2.in" },
-        "+=0.05"
+        { y: -12, opacity: 0, duration: 0.2, ease: "power2.in" },
+        "+=0.04"
       )
       .to(
         containerRef.current,
         {
           yPercent: -100,
-          duration: 0.7,
+          duration: 0.58,
           ease: "power4.inOut",
         },
-        "-=0.1"
+        "-=0.08"
       );
 
     return () => {
@@ -51,24 +57,22 @@ export default function Preloader() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#100422] text-white overflow-hidden"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#111110] text-[#f8f7f2] overflow-hidden"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(147,51,234,0.28),transparent_60%)] pointer-events-none" />
-
       <div className="relative z-10 flex flex-col items-center gap-4 px-6">
         <div ref={labelRef} className="flex items-baseline gap-3 opacity-0">
-          <span className="font-sans text-lg sm:text-xl font-bold tracking-[0.22em] uppercase text-white">
+          <span className="font-sans text-lg sm:text-xl font-bold tracking-[-0.03em] text-[#f8f7f2]">
             Ayan Saha
           </span>
-          <span className="font-mono text-xs text-purple-300/80 tracking-widest">
-            &apos;26
+          <span className="font-mono text-[11px] px-2 py-0.5 bg-[#f4eb82] text-[#111110] font-semibold">
+            2026
           </span>
         </div>
 
-        <div className="w-40 h-[1px] bg-white/15 overflow-hidden">
+        <div className="w-36 h-[2px] bg-white/15 overflow-hidden">
           <div
             ref={lineRef}
-            className="w-full h-full bg-gradient-to-r from-purple-300 via-white to-purple-300 origin-left scale-x-0"
+            className="w-full h-full bg-[#f4eb82] origin-left scale-x-0"
           />
         </div>
       </div>

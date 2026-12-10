@@ -28,7 +28,8 @@ export default function AtmosphericFX() {
     window.addEventListener("scroll", updateScrollRail, { passive: true });
 
     const finePointer = window.matchMedia("(pointer: fine)").matches;
-    if (!finePointer) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!finePointer || reducedMotion) {
       return () => {
         cancelAnimationFrame(rafInit);
         window.removeEventListener("scroll", updateScrollRail);
@@ -70,8 +71,8 @@ export default function AtmosphericFX() {
     };
 
     const animate = () => {
-      ring.x += (target.x - ring.x) * 0.14;
-      ring.y += (target.y - ring.y) * 0.14;
+      ring.x += (target.x - ring.x) * 0.16;
+      ring.y += (target.y - ring.y) * 0.16;
 
       if (ringRef.current) {
         ringRef.current.style.transform = `translate3d(${ring.x}px, ${ring.y}px, 0) translate(-50%, -50%)`;
@@ -96,42 +97,42 @@ export default function AtmosphericFX() {
 
   return (
     <>
-      {/* Editorial White-on-Purple Scroll Progress Spine */}
+      {/* Editorial Scroll Progress Rail */}
       <div
         aria-hidden="true"
-        className="fixed right-4 md:right-6 top-1/2 -translate-y-1/2 z-40 hidden sm:flex flex-col items-center gap-3 pointer-events-none select-none"
+        className="fixed right-3 md:right-5 top-1/2 -translate-y-1/2 z-40 hidden sm:flex flex-col items-center gap-3 pointer-events-none select-none mix-blend-difference"
       >
         <span
           ref={pctRef}
-          className="font-mono text-[9px] tracking-widest text-white/60 rotate-90 origin-center mb-2"
+          className="font-mono text-[9px] tracking-widest text-white/75 rotate-90 origin-center mb-2"
         >
           00%
         </span>
-        <div className="w-[2px] h-28 rounded-full bg-white/15 overflow-hidden backdrop-blur-sm">
+        <div className="w-[2px] h-24 rounded-full bg-white/25 overflow-hidden">
           <div
             ref={barRef}
-            className="w-full bg-gradient-to-b from-white via-purple-200 to-purple-500 rounded-full transition-[height] duration-150"
+            className="w-full bg-white rounded-full transition-[height] duration-150"
             style={{ height: "0%" }}
           />
         </div>
       </div>
 
-      {/* Magnetic Fluid Cursor */}
+      {/* Crafted Pointer Follower */}
       <div
         ref={ringRef}
         aria-hidden="true"
         style={{ opacity: 0 }}
-        className={`fixed top-0 left-0 z-[95] pointer-events-none rounded-full transition-[width,height,background-color,border-color,opacity] duration-300 ease-out ${
+        className={`fixed top-0 left-0 z-[95] pointer-events-none rounded-full transition-[width,height,background-color,border-color,opacity] duration-200 ease-crafted ${
           isHoveringInteractive
-            ? "w-12 h-12 bg-white/12 border border-white/65 backdrop-blur-[2px]"
-            : "w-8 h-8 bg-purple-300/10 border border-white/35"
+            ? "w-11 h-11 bg-[#f4eb82]/35 border border-[#111110]/70"
+            : "w-7 h-7 bg-transparent border border-[#111110]/35"
         }`}
       />
       <div
         ref={dotRef}
         aria-hidden="true"
         style={{ opacity: 0 }}
-        className={`fixed top-0 left-0 z-[96] pointer-events-none rounded-full bg-white shadow-[0_0_12px_rgba(255,255,255,0.75)] transition-[width,height,opacity] duration-200 ${
+        className={`fixed top-0 left-0 z-[96] pointer-events-none rounded-full bg-[#d94b2b] transition-[width,height,opacity] duration-150 ${
           isHoveringInteractive ? "w-2.5 h-2.5" : "w-1.5 h-1.5"
         }`}
       />

@@ -41,10 +41,15 @@ export default function ProjectArchiveModal() {
   const [isOpen, setIsOpen] = useState(false);
 
   const close = useCallback(() => {
-    gsap.to(".archive-overlay", { opacity: 0, duration: 0.25 });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      setIsOpen(false);
+      return;
+    }
+    gsap.to(".archive-overlay", { opacity: 0, duration: 0.2 });
     gsap.to(".archive-drawer", {
       x: "100%",
-      duration: 0.35,
+      duration: 0.28,
       ease: "power3.in",
       onComplete: () => setIsOpen(false),
     });
@@ -59,9 +64,13 @@ export default function ProjectArchiveModal() {
   useEffect(() => {
     if (!isOpen) return;
 
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.body.style.overflow = "hidden";
-    gsap.fromTo(".archive-overlay", { opacity: 0 }, { opacity: 1, duration: 0.3 });
-    gsap.fromTo(".archive-drawer", { x: "100%" }, { x: "0%", duration: 0.5, ease: "power3.out" });
+
+    if (!reduced) {
+      gsap.fromTo(".archive-overlay", { opacity: 0 }, { opacity: 1, duration: 0.25 });
+      gsap.fromTo(".archive-drawer", { x: "100%" }, { x: "0%", duration: 0.4, ease: "power3.out" });
+    }
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
@@ -84,51 +93,54 @@ export default function ProjectArchiveModal() {
       aria-labelledby="archive-modal-title"
     >
       <div
-        className="archive-overlay absolute inset-0 bg-[#0d031c]/70 backdrop-blur-sm cursor-pointer"
+        className="archive-overlay absolute inset-0 bg-[#111110]/55 backdrop-blur-xs cursor-pointer"
         onClick={close}
       />
 
-      <div className="archive-drawer relative w-full md:w-[580px] h-full bg-gradient-to-b from-[#17072f] to-[#230b47] text-white border-l border-white/15 p-8 md:p-12 overflow-y-auto shadow-2xl">
+      <div className="archive-drawer relative w-full md:w-[560px] h-full bg-[#f8f7f2] text-[#111110] border-l border-[#ddd9cc] p-7 sm:p-10 md:p-12 overflow-y-auto shadow-2xl">
         <button
           type="button"
           onClick={close}
           aria-label="Close archive drawer"
-          className="absolute top-8 right-8 w-10 h-10 rounded-full bg-white/10 text-white hover:bg-white hover:text-[#190933] transition-colors flex items-center justify-center cursor-pointer"
+          className="absolute top-7 right-7 w-10 h-10 rounded-full bg-[#efece3] border border-[#ddd9cc] text-[#111110] hover:bg-[#111110] hover:text-[#f8f7f2] transition-colors flex items-center justify-center cursor-pointer"
         >
-          <X size={20} />
+          <X size={18} />
         </button>
 
         <h2
           id="archive-modal-title"
-          className="text-3xl font-bold uppercase tracking-tighter mb-2"
+          className="text-3xl font-bold tracking-[-0.04em] mb-2 text-[#111110]"
         >
           Project Archive
         </h2>
-        <p className="font-mono text-xs text-purple-200 mb-10 uppercase tracking-widest">
-          Complete Index
+        <p className="font-mono text-xs text-[#5c5a52] mb-10 uppercase tracking-widest">
+          Complete Index · 05 Builds
         </p>
 
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-4">
           {archiveProjects.map((p, i) => (
             <a
               key={i}
               href={p.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block p-6 glass-purple rounded-2xl hover:border-white/50 hover:shadow-[0_14px_35px_rgba(168,85,247,0.25)] transition-all"
+              className="group block p-6 card-paper rounded-2xl hover:border-[#111110] transition-colors duration-200 ease-crafted"
             >
-              <div className="flex justify-between items-start mb-2">
-                <h3 className="text-xl font-bold text-white group-hover:text-purple-200 transition-colors">
+              <div className="flex justify-between items-start mb-1.5">
+                <h3 className="text-xl font-bold text-[#111110] group-hover:text-[#d94b2b] transition-colors">
                   {p.title}
                 </h3>
-                <ArrowUpRight size={17} className="text-purple-200/60 group-hover:text-white" />
+                <ArrowUpRight
+                  size={17}
+                  className="text-[#5c5a52] group-hover:text-[#111110] transition-colors"
+                />
               </div>
-              <p className="font-mono text-xs text-white/60 mb-4">{p.category}</p>
-              <div className="flex flex-wrap gap-2">
+              <p className="font-mono text-xs text-[#5c5a52] mb-4">{p.category}</p>
+              <div className="flex flex-wrap gap-1.5">
                 {p.tech.split(", ").map((t) => (
                   <span
                     key={t}
-                    className="px-2.5 py-1 bg-white/10 border border-white/10 rounded-full text-[10px] font-mono text-white/90"
+                    className="px-2.5 py-1 bg-[#f8f7f2] border border-[#ddd9cc] rounded-full text-[10px] font-mono text-[#111110]"
                   >
                     {t}
                   </span>
